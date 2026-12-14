@@ -1,0 +1,87 @@
+-- Base de données du site ITS
+CREATE DATABASE IF NOT EXISTS its_site CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE its_site;
+
+CREATE TABLE IF NOT EXISTS admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS page_content (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_slug VARCHAR(50) NOT NULL,
+    section_key VARCHAR(50) NOT NULL,
+    heading VARCHAR(255) DEFAULT '',
+    content TEXT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_section (page_slug, section_key)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    subject VARCHAR(200),
+    message TEXT NOT NULL,
+    is_read TINYINT(1) DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'non_traite',
+    admin_reply TEXT DEFAULT NULL,
+    replied_at TIMESTAMP NULL DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS registrations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    phone_country VARCHAR(20) NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    province VARCHAR(50) NOT NULL,
+    country VARCHAR(100) DEFAULT NULL,
+    commune VARCHAR(100) DEFAULT NULL,
+    age INT NOT NULL,
+    education_level VARCHAR(50) NOT NULL,
+    institution VARCHAR(150) DEFAULT NULL,
+    domains VARCHAR(255) NOT NULL,
+    engaged VARCHAR(5) NOT NULL,
+    reason TEXT DEFAULT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'en_attente',
+    admin_reply TEXT DEFAULT NULL,
+    replied_at TIMESTAMP NULL DEFAULT NULL,
+    photo_path VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS page_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_slug VARCHAR(50) NOT NULL UNIQUE,
+    title VARCHAR(255) DEFAULT '',
+    text TEXT DEFAULT '',
+    image_path VARCHAR(255) DEFAULT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    price VARCHAR(50) DEFAULT '',
+    description TEXT DEFAULT '',
+    image_path VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS site_settings (
+    setting_key VARCHAR(50) PRIMARY KEY,
+    setting_value VARCHAR(255) DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS testimonials (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_name VARCHAR(150) NOT NULL,
+    client_role VARCHAR(150) DEFAULT '',
+    testimonial_text TEXT NOT NULL,
+    photo_path VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
